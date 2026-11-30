@@ -1,0 +1,11 @@
+# Badge colours for the `abbr` field in _bibliography/papers.bib.
+# Add an entry for each venue you publish at, e.g.
+# "NeurIPS":
+#   url: https://neurips.cc/
+#   color: "#6b4c9a"
+
+"COMSYS":
+  color: "#1f6f8b"
+
+"Under Review":
+  color: "#6c757d"
