@@ -1,0 +1,41 @@
+{% comment %}
+  Brand colours for the social icons at the bottom of the homepage.
+  Included from _pages/about.md. To change a colour, edit the hex value below.
+  (The theme colours every icon with the text colour by default.)
+{% endcomment %}
+<style>
+  .social .contact-icons a i::before,
+  .social .contact-icons a:hover i::before {
+    transition: color 0.2s ease-in-out;
+  }
+  .social .contact-icons a i {
+    transition: transform 0.2s ease-in-out;
+  }
+  .social .contact-icons a:hover i {
+    transform: translateY(-4px);
+  }
+
+  /* Email (Gmail red) */
+  .social .contact-icons a i.fa-envelope::before,
+  .social .contact-icons a:hover i.fa-envelope::before { color: #ea4335; }
+  /* ORCID */
+  .social .contact-icons a i.ai-orcid::before,
+  .social .contact-icons a:hover i.ai-orcid::before { color: #a6ce39; }
+  /* GitHub (black; white-ish in dark mode so it stays visible) */
+  .social .contact-icons a i.fa-github::before,
+  .social .contact-icons a:hover i.fa-github::before { color: #181717; }
+  html[data-theme="dark"] .social .contact-icons a i.fa-github::before,
+  html[data-theme="dark"] .social .contact-icons a:hover i.fa-github::before { color: #f0f6fc; }
+  /* LinkedIn */
+  .social .contact-icons a i.fa-linkedin::before,
+  .social .contact-icons a:hover i.fa-linkedin::before { color: #0a66c2; }
+  /* Kaggle */
+  .social .contact-icons a i.fa-kaggle::before,
+  .social .contact-icons a:hover i.fa-kaggle::before { color: #20beff; }
+  /* CV (site accent colour) */
+  .social .contact-icons a i.ai-cv::before,
+  .social .contact-icons a:hover i.ai-cv::before { color: var(--global-theme-color); }
+  /* Google Scholar, if you add scholar_userid to _data/socials.yml later */
+  .social .contact-icons a i.ai-google-scholar::before,
+  .social .contact-icons a:hover i.ai-google-scholar::before { color: #4285f4; }
+</style>

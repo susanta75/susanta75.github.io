@@ -63,3 +63,5 @@ Before IIT Kharagpur, I completed my M.Tech in Computer Science & Engineering (D
 <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a></h2>
 
 {% include selected_papers.liquid %}
+
+{% include social-colors.liquid %}
