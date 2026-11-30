@@ -11,8 +11,7 @@ contact_note: >
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   PhD student at the Tr²AIL Lab, IIT Kharagpur, working on confidence calibration of neurosymbolic architectures for verification.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  Department of CSE, IIT Kharagpur.
 keywords: Susanta Khamrui, IIT Kharagpur, Tr2AIL, neurosymbolic AI, confidence calibration, verification, trustworthy AI, medical image segmentation
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: susanta_icon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
