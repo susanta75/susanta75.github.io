@@ -1,0 +1,93 @@
+# Content of the CV page (/cv/). Sections appear in the order written here.
+# "Research Experience", "Teaching" and "Service" are simple bullet lists (Markdown allowed).
+cv:
+  name: Susanta Khamrui
+  label: PhD Student, Department of Computer Science and Engineering, IIT Kharagpur
+  email: skhamrui2002@gmail.com
+  location: Kharagpur, West Bengal, India
+  summary: >-
+    PhD student in the Tr²AIL Lab at IIT Kharagpur, advised by Prof. Somak Aditya, working on confidence
+    calibration of neurosymbolic architectures for verification. Previously designed attention-driven fusion
+    architectures for small polyp segmentation in colonoscopy images.
+
+  sections:
+    Education:
+      - institution: Indian Institute of Technology Kharagpur
+        location: Kharagpur, India
+        url: https://www.iitkgp.ac.in/
+        studyType: PhD
+        area: Computer Science and Engineering
+        start_date: 2026-07
+        highlights:
+          - "[Tr²AIL Lab](https://www.traillab.in/), advised by [Prof. Somak Aditya](https://adityasomak.github.io/)"
+          - "Research: confidence calibration of neurosymbolic architectures for verification"
+
+      - institution: PDPM Indian Institute of Information Technology, Design and Manufacturing Jabalpur
+        location: Jabalpur, India
+        url: https://www.iiitdmj.ac.in/
+        studyType: M.Tech
+        area: Computer Science and Engineering (Data Science)
+        start_date: 2024-08
+        end_date: 2026-06
+        highlights:
+          - "CGPA: 8.7/10"
+          - "Thesis: *Representation Learning via Hybrid Fusion Architectures for Visual Segmentation*, advised by [Dr. Ayan Seal](https://scholar.google.co.in/citations?user=n0lOKiAAAAAJ&hl=en)"
+          - "Admitted via GATE 2024"
+
+      - institution: Dr. B. C. Roy Engineering College, Durgapur (MAKAUT)
+        location: Durgapur, India
+        studyType: B.Tech
+        area: Electronics and Communication Engineering
+        start_date: 2019-08
+        end_date: 2023-06
+        highlights:
+          - "CGPA: 8.5/10"
+
+    Research Experience:
+      - bullet: "**Attention-Driven Fusion Architectures for Medical Image Segmentation** (M.Tech thesis), PDPM IIITDM Jabalpur, Feb 2025 – Jun 2026. Designed TAP-FuseNet, a hybrid architecture that uses Transformer attention to fuse multiple feature streams for segmenting small, visually subtle targets such as early-stage polyps, and adapted large foundation models with frozen-encoder strategies to keep compute costs low."
+      - bullet: "**Visual Saliency & Attention Mechanisms** (Research Assistant), PDPM IIITDM Jabalpur, Aug 2024 – Jan 2025. Implemented multi-scale attention mechanisms and pyramidal hierarchies for efficient, explainable saliency detection."
+
+    Publications:
+      - title: "ADPNet: An Attention-Driven Polyp Segmentation Network with Statistical Feature Extraction"
+        publisher: "7th International Conference on Frontiers in Computing and Systems (COMSYS), accepted"
+        releaseDate: 2026
+        summary: "**S. Khamrui**, A. Seal"
+      - title: "BAHNet: A Boundary-Aware Hybrid Network for Small Polyp Segmentation in Colonoscopy"
+        publisher: "Under review"
+        releaseDate: 2026
+        summary: "**S. Khamrui**, A. Seal, M. Penhaker, O. Krejcar"
+      - title: "An Instrument for Small Polyp Localization in Colonoscopy Images using a Task-Aware Progressive Fusion Network"
+        publisher: "Under review"
+        releaseDate: 2026
+        summary: "**S. Khamrui**, A. Seal, A. K. Gupta, M. Penhaker, O. Krejcar"
+
+    Teaching:
+      - bullet: "Teaching Assistant, **Data Clustering**, PDPM IIITDM Jabalpur, Spring 2026"
+      - bullet: "Teaching Assistant, **Object-Oriented Programming in Java**, PDPM IIITDM Jabalpur, Fall 2025"
+      - bullet: "Teaching Assistant, **Design and Analysis of Algorithms**, PDPM IIITDM Jabalpur, Spring 2025"
+      - bullet: "Teaching Assistant, **Data Structures in C**, PDPM IIITDM Jabalpur, Fall 2024"
+
+    Service:
+      - bullet: "Volunteer, **Graduate Forum, IndoML 2026**, IIT Kharagpur Kolkata Extension Centre, Dec 2026"
+
+    Honors and Awards:
+      - title: UGC NET qualified, Computer Science and Applications
+        date: 2026-07
+      - title: GATE 2024 qualified
+        date: 2024
+
+    Skills:
+      - name: Programming & Tools
+        keywords: "Python, C++, Java, Git/GitHub, Linux, LaTeX"
+      - name: Machine Learning
+        keywords: "PyTorch, Transformers, attention mechanisms, multi-modal fusion, foundation model adaptation, medical image segmentation"
+      - name: Scientific Computing
+        keywords: "NumPy, SciPy, Pandas, digital signal processing"
+
+    Languages:
+      - name: English
+        summary: "Fluent (professional)"
+      - name: Bengali
+        summary: "Native"
+      - name: Hindi
+        summary: "Fluent"

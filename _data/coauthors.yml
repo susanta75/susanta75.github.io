@@ -1,0 +1,5 @@
+# Co-author names in publications become links when listed here.
+# Key = last name in lowercase; firstname = the spellings used in papers.bib.
+"seal":
+  - firstname: ["Ayan", "A."]
+    url: https://scholar.google.co.in/citations?user=n0lOKiAAAAAJ&hl=en
