@@ -10,8 +10,7 @@ contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   PhD student at the Tr²AIL Lab, IIT Kharagpur, working on confidence calibration of neurosymbolic architectures for verification.
-footer_text: >
-  Department of CSE, IIT Kharagpur.
+footer_text:
 keywords: Susanta Khamrui, IIT Kharagpur, Tr2AIL, neurosymbolic AI, confidence calibration, verification, trustworthy AI, medical image segmentation
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: susanta_icon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -19,7 +18,7 @@ apple_touch_icon: apple-touch-icon.png # image name in /assets/img/ (or a rooted
 
 url: https://susanta75.github.io # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
-last_updated: true # set to true if you want to display last updated in the footer
+last_updated: false # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
 

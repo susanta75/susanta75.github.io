@@ -67,6 +67,7 @@ These files intentionally differ from the stock theme:
 - `_pages/blog.md`: the paper notes index page (shown at `/blog/`, titled "Paper Notes").
 - `_pages/about.md`: renders news and latest paper notes itself, so they appear in that order.
 - `_includes/news.liquid`: theme override; news dates show month and year only.
+- `_includes/footer.liquid`: theme override; the footer is just "© Copyright YEAR Susanta Khamrui" when `footer_text` is empty.
 - `_sass/_variables.scss`, `_sass/_themes.scss`: theme override; light-mode accent is deep blue instead of magenta.
 
 The overrides are tracked in `.al-folio-overrides.yml`. After a theme update (`bundle update`), run `bundle exec al-folio upgrade overrides audit` to see whether any of them need refreshing.
