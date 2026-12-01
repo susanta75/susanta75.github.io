@@ -1,0 +1,115 @@
+---
+layout: default
+---
+{% comment %}
+  Layout for every blog post (files in _posts/; set as the default in _config.yml).
+  Structure: category + title + meta line, paper card (if `paper:` is set), collapsible
+  table of contents, the post, a "Cited as" block, tags, and newer/older links.
+
+  Front matter switches:
+    toc: false   -> hide the table of contents
+    cite: true   -> show the citation block (on by default for paper-notes, off otherwise)
+    cite: false  -> hide it
+    author: Name -> override the author shown in the meta line
+{% endcomment %}
+{% include blog-styles.liquid %}
+
+{% assign cat_slug = page.categories | first %}
+{% assign cat = site.data.blog_categories | where: 'slug', cat_slug | first %}
+{% assign author = page.author %}
+{% unless author %}{% assign author = site.first_name | append: ' ' | append: site.last_name %}{% endunless %}
+{% assign read_time = content | strip_html | number_of_words | divided_by: 200 | plus: 1 %}
+
+{% assign show_cite = false %}
+{% if cat_slug == 'paper-notes' %}{% assign show_cite = true %}{% endif %}
+{% if page.cite == true %}{% assign show_cite = true %}{% elsif page.cite == false %}{% assign show_cite = false %}{% endif %}
+
+<div class="post">
+  <header class="blog-post__header">
+    {% if cat %}<a class="blog-cat" href="{{ '/blog/' | relative_url }}#{{ cat.slug }}">{{ cat.label }}</a>{% endif %}
+    <h1 class="blog-post__title">{{ page.title | escape }}</h1>
+    <div class="blog-post__meta">
+      {{ page.date | date: '%B %-d, %Y' }} &middot; {{ read_time }} min read &middot; {{ author }}
+    </div>
+  </header>
+
+  <article class="post-content">
+    {% if page.paper %}
+      <div class="paper-card">
+        <div class="paper-card__label">Paper</div>
+        <div class="paper-card__title">{{ page.paper.title | escape }}</div>
+        {% if page.paper.authors or page.paper.venue %}
+          <div class="paper-card__meta">
+            {{- page.paper.authors -}}
+            {%- if page.paper.authors and page.paper.venue %} &middot; {% endif -%}
+            {%- if page.paper.venue -%}<em>{{ page.paper.venue }}</em>{%- endif -%}
+          </div>
+        {% endif %}
+        {% if page.paper.tldr %}
+          <p class="paper-card__tldr"><strong>TL;DR:</strong> {{ page.paper.tldr }}</p>
+        {% endif %}
+        {% if page.paper.links %}
+          <div class="paper-card__links">
+            {% for link in page.paper.links %}
+              {% if link[1] and link[1] != '' %}
+                <a href="{{ link[1] }}" target="_blank" rel="noopener noreferrer">{{ link[0] }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% capture toc_html %}{{ content | toc_only }}{% endcapture %}
+    {% if toc_html contains '<li' %}
+      <details class="blog-toc">
+        <summary>Table of Contents</summary>
+        {{ toc_html }}
+      </details>
+    {% endif %}
+
+    <div id="markdown-content">
+      {{ content }}
+    </div>
+
+    {% if show_cite %}
+      {% assign cite_key = page.cite_key | default: page.slug | split: '-' | first %}
+      <section class="blog-cite">
+        <h2>Citation</h2>
+        <p>Cited as:</p>
+        <blockquote>
+          {{ site.last_name }}, {{ site.first_name }}. ({{ page.date | date: '%b %Y' }}). &ldquo;{{ page.title | escape }}&rdquo;.
+          {{ site.first_name }} {{ site.last_name }}&rsquo;s Blog. {{ site.url }}{{ page.url }}
+        </blockquote>
+        <p>Or</p>
+<pre><code>@article{ {{- site.last_name | downcase }}{{ page.date | date: '%Y' }}{{ cite_key }},
+  title   = "{{ page.title | escape }}",
+  author  = "{{ site.last_name }}, {{ site.first_name }}",
+  journal = "{{ site.url | remove: 'https://' }}",
+  year    = "{{ page.date | date: '%Y' }}",
+  month   = "{{ page.date | date: '%b' }}",
+  url     = "{{ site.url }}{{ page.url }}"
+}</code></pre>
+      </section>
+    {% endif %}
+  </article>
+
+  {% if page.tags.size > 0 %}
+    <div class="blog-post__tags">
+      {% for tag in page.tags %}
+        <a href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">#{{ tag }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page.next or page.previous %}
+    <nav class="blog-pager" aria-label="More posts">
+      {% if page.next %}
+        <a class="is-newer" href="{{ page.next.url | relative_url }}"><span>&larr; Newer</span>{{ page.next.title | escape }}</a>
+      {% endif %}
+      {% if page.previous %}
+        <a class="is-older" href="{{ page.previous.url | relative_url }}"><span>Older &rarr;</span>{{ page.previous.title | escape }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</div>

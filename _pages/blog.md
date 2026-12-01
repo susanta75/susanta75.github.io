@@ -1,76 +1,88 @@
 ---
 layout: default
 permalink: /blog/
-title: Paper Notes
+title: Blog
 nav: true
 nav_order: 3
-pagination:
-  enabled: true
-  collection: posts
-  permalink: /page/:num/
-  per_page: 10
-  sort_field: date
-  sort_reverse: true
-  trail:
-    before: 1 # The number of links before the current page
-    after: 3 # The number of links after the current page
 ---
 
 <!--
-  Paper notes index. Each note is a Markdown file in _posts/.
-  To write a new one, copy _drafts/paper-note-template.md (see README.md).
-  The URL stays /blog/ because the theme's tag and year links are built on that path.
+  Blog index: paper summaries, research notes and experiences.
+  Each post is a Markdown file in _posts/ (templates in _drafts/, see README.md).
+  Categories and their filter buttons come from _data/blog_categories.yml.
+  The URL stays /blog/ because the theme builds tag and year links on that path.
 -->
+
+{% include blog-styles.liquid %}
 
 <div class="post">
 
-<div class="header-bar">
+<header class="blog-index__header">
 <h1>{{ site.blog_name }}</h1>
-<h2>{{ site.blog_description }}</h2>
-</div>
+<p>{{ site.blog_description }}</p>
+</header>
 
 {% if site.posts.size == 0 %}
 
-<p style="text-align: center; color: var(--global-text-color-light); margin: 3rem 0;">
-The first paper notes are on their way. Check back soon.
-</p>
+<p class="blog-empty">The first posts are on their way. Check back soon.</p>
 
 {% else %}
 
-{% assign sorted_tags = site.tags | sort %}
-{% if sorted_tags.size > 0 %}
-<div class="tag-category-list">
-<ul class="p-0 m-0">
-{% for tag in sorted_tags %}
-<li><i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag[0] | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag[0] }}</a></li>
-{% unless forloop.last %}<p>&bull;</p>{% endunless %}
+<nav class="blog-filter" aria-label="Filter posts by category">
+<button type="button" class="is-active" data-filter="all">All</button>
+{% for c in site.data.blog_categories %}
+<button type="button" data-filter="{{ c.slug }}">{{ c.label }}</button>
 {% endfor %}
-</ul>
+</nav>
+
+<div class="blog-list">
+{% for post in site.posts %}
+{% assign cat_slug = post.categories | first %}
+{% assign cat = site.data.blog_categories | where: 'slug', cat_slug | first %}
+{% assign read_time = post.content | strip_html | number_of_words | divided_by: 200 | plus: 1 %}
+{% assign author = post.author %}
+{% unless author %}{% assign author = site.first_name | append: ' ' | append: site.last_name %}{% endunless %}
+<article class="blog-entry" data-category="{{ cat_slug }}">
+{% if cat %}<span class="blog-cat">{{ cat.label }}</span>{% endif %}
+<h2 class="blog-entry__title">{{ post.title | escape }}</h2>
+{% if post.paper.title %}<p class="blog-entry__paper"><i class="fa-regular fa-file-lines fa-sm"></i>&nbsp; {{ post.paper.title | escape }}{% if post.paper.venue %} &middot; <em>{{ post.paper.venue | escape }}</em>{% endif %}</p>{% endif %}
+<p class="blog-entry__summary">{% if post.description %}{{ post.description | escape }}{% else %}{{ post.excerpt | strip_html | truncatewords: 45 }}{% endif %}</p>
+<footer class="blog-entry__meta">{{ post.date | date: '%B %-d, %Y' }} &middot; {{ read_time }} min read &middot; {{ author }}</footer>
+<a class="blog-entry__link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}"></a>
+</article>
+{% endfor %}
 </div>
-{% endif %}
 
-<ul class="post-list">
-{% for post in paginator.posts %}
-{% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-{% assign year = post.date | date: "%Y" %}
-<li>
-<h3><a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-{% if post.paper.title %}
-<p class="post-meta" style="margin-bottom: 0.3rem;"><i class="fa-regular fa-file-lines fa-sm"></i>&nbsp; {{ post.paper.title }}{% if post.paper.venue %} &middot; <em>{{ post.paper.venue }}</em>{% endif %}</p>
-{% endif %}
-{% if post.description %}<p>{{ post.description }}</p>{% endif %}
-<p class="post-meta">{{ read_time }} min read &nbsp; &middot; &nbsp; {{ post.date | date: '%B %d, %Y' }}</p>
-<p class="post-tags">
-<a href="{{ year | prepend: '/blog/' | relative_url }}"><i class="fa-solid fa-calendar fa-sm"></i> {{ year }}</a>
-{% for tag in post.tags %}
-&nbsp; <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"><i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-{% endfor %}
-</p>
-</li>
-{% endfor %}
-</ul>
+<p class="blog-empty" id="blog-empty-filter" hidden>No posts in this category yet.</p>
 
-{% include pagination.liquid %}
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".blog-filter button");
+    var entries = document.querySelectorAll(".blog-entry");
+    var empty = document.getElementById("blog-empty-filter");
+    function apply(filter) {
+      var shown = 0;
+      entries.forEach(function (e) {
+        var match = filter === "all" || e.getAttribute("data-category") === filter;
+        e.style.display = match ? "" : "none";
+        if (match) shown++;
+      });
+      buttons.forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-filter") === filter);
+      });
+      empty.hidden = shown > 0;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filter");
+        history.replaceState(null, "", f === "all" ? location.pathname : "#" + f);
+        apply(f);
+      });
+    });
+    var initial = location.hash.slice(1);
+    if (initial && document.querySelector('.blog-filter button[data-filter="' + initial + '"]')) apply(initial);
+  })();
+</script>
 
 {% endif %}
 

@@ -133,8 +133,11 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Paper Notes # blog_name will be displayed in your blog page
-blog_description: Short summaries of papers I read, on neurosymbolic AI, calibration, verification, and computer vision.
+blog_name: Blog # shown at the top of the Blog page
+blog_description: Paper summaries, research notes, and experiences from conferences and events.
+toc: # heading levels included in each post's table of contents
+  min_level: 2
+  max_level: 3
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -289,12 +292,13 @@ defaults:
       path: "assets"
     values:
       sitemap: false
-  # every paper note (file in _posts/) uses the paper-note layout, which adds the paper card
+  # every blog post (file in _posts/) uses the blog-post layout and gets a table of contents
   - scope:
       path: ""
       type: posts
     values:
-      layout: paper-note
+      layout: blog-post
+      toc: true
 
 sass:
   style: compressed

@@ -1,0 +1,7 @@
+# Blog categories: the filter buttons on the Blog page and the badge on each post.
+# In a post, set `categories: <slug>` (e.g. `categories: experiences`).
+# To add a category, add an entry here.
+- slug: paper-notes
+  label: Paper Notes
+- slug: experiences
+  label: Experiences

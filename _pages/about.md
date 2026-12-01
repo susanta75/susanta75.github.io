@@ -16,8 +16,8 @@ profile:
 selected_papers: false # rendered in the page body below instead (papers marked selected = {true} in papers.bib)
 social: true # social icons at the bottom of the page (edit them in _data/socials.yml)
 
-# News, latest paper notes and selected publications are rendered in the page body below
-# (not by the theme), so the order is: bio -> News -> Latest Paper Notes -> Selected Publications.
+# News, latest blog posts and selected publications are rendered in the page body below
+# (not by the theme), so the order is: bio -> News -> Latest Posts -> Selected Publications.
 announcements:
   enabled: false
   scrollable: true
@@ -36,7 +36,7 @@ Before IIT Kharagpur, I completed my M.Tech in Computer Science & Engineering (D
 
 <!-- ======================================================================
      Everything below is generated automatically. No need to edit it:
-     news comes from the _news/ folder, paper notes from _posts/.
+     news comes from the _news/ folder, blog posts from _posts/.
      ====================================================================== -->
 
 <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a></h2>
@@ -44,7 +44,7 @@ Before IIT Kharagpur, I completed my M.Tech in Computer Science & Engineering (D
 {% include news.liquid limit=true %}
 
 {% if site.posts.size > 0 %}
-<h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Paper Notes</a></h2>
+<h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a></h2>
 
 <div class="news">
 <div class="table-responsive">
@@ -52,7 +52,7 @@ Before IIT Kharagpur, I completed my M.Tech in Computer Science & Engineering (D
 {% for post in site.posts limit: 3 %}
 <tr>
 <th scope="row" style="width: 20%">{{ post.date | date: '%b %d, %Y' }}</th>
-<td><a class="news-title" href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
+<td><a class="news-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></td>
 </tr>
 {% endfor %}
 </table>

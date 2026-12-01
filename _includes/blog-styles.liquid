@@ -1,0 +1,138 @@
+{% comment %}
+  Shared styles for the Blog index (_pages/blog.md) and blog posts (_layouts/blog-post.liquid).
+  Colours come from the theme's CSS variables, so light and dark mode both work.
+{% endcomment %}
+<style>
+  /* ---- category badge ---- */
+  .blog-cat {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    padding: 0.05rem 0.6rem;
+    line-height: 1.6;
+  }
+  a.blog-cat:hover { background: var(--global-theme-color); color: var(--global-bg-color); text-decoration: none; }
+
+  /* ---- index page ---- */
+  .blog-index__header { margin: 1rem 0 1.5rem; }
+  .blog-index__header h1 { font-size: 2.4rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .blog-index__header p { color: var(--global-text-color-light); font-size: 1.05rem; margin: 0; }
+
+  .blog-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.75rem; }
+  .blog-filter button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--global-divider-color);
+    background: transparent;
+    color: var(--global-text-color);
+    cursor: pointer;
+  }
+  .blog-filter button:hover { border-color: var(--global-theme-color); color: var(--global-theme-color); }
+  .blog-filter button.is-active { background: var(--global-theme-color); border-color: var(--global-theme-color); color: var(--global-bg-color); }
+
+  .blog-entry {
+    position: relative;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background: var(--global-card-bg-color);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .blog-entry:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+  .blog-entry__link { position: absolute; inset: 0; z-index: 1; }
+  .blog-entry__title { font-size: 1.35rem; font-weight: 600; line-height: 1.35; margin: 0.5rem 0 0.4rem; color: var(--global-text-color); }
+  .blog-entry__paper { font-size: 0.85rem; color: var(--global-text-color-light); margin: 0 0 0.4rem; }
+  .blog-entry__summary {
+    color: var(--global-text-color-light);
+    line-height: 1.6;
+    margin: 0 0 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .blog-entry__meta { font-size: 0.82rem; color: var(--global-text-color-light); }
+  .blog-empty { text-align: center; color: var(--global-text-color-light); margin: 3rem 0; }
+
+  /* ---- post page ---- */
+  .blog-post__header { margin: 1rem 0 1.5rem; }
+  .blog-post__title { font-size: 2.2rem; font-weight: 600; line-height: 1.25; margin: 0.6rem 0 0.6rem; }
+  .blog-post__meta { font-size: 0.9rem; color: var(--global-text-color-light); }
+
+  .blog-toc {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    background: var(--global-code-bg-color);
+    padding: 0.6rem 1.1rem;
+    margin: 0 0 2rem;
+  }
+  .blog-toc summary { cursor: pointer; font-weight: 600; }
+  .blog-toc ul { margin: 0.4rem 0 0.2rem; padding-left: 1.2rem; }
+  .blog-toc li { margin: 0.15rem 0; }
+  .blog-toc a { color: var(--global-text-color); }
+  .blog-toc a:hover { color: var(--global-theme-color); }
+
+  .blog-cite { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--global-divider-color); }
+  .blog-cite h2 { font-size: 1.4rem; }
+  .blog-cite blockquote { font-size: 0.95rem; }
+  .blog-cite pre { font-size: 0.8rem; white-space: pre-wrap; }
+
+  .blog-post__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 1.5rem; }
+  .blog-post__tags a {
+    font-size: 0.82rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: var(--global-code-bg-color);
+    color: var(--global-text-color);
+  }
+  .blog-post__tags a:hover { color: var(--global-theme-color); text-decoration: none; }
+
+  .blog-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; }
+  .blog-pager a {
+    display: block;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    color: var(--global-text-color);
+  }
+  .blog-pager a:hover { border-color: var(--global-theme-color); text-decoration: none; }
+  .blog-pager span { display: block; font-size: 0.75rem; color: var(--global-text-color-light); text-transform: uppercase; letter-spacing: 0.05em; }
+  .blog-pager .is-older { text-align: right; grid-column: 2; }
+  @media (max-width: 576px) {
+    .blog-pager { grid-template-columns: 1fr; }
+    .blog-pager .is-older { grid-column: 1; }
+    .blog-post__title { font-size: 1.8rem; }
+  }
+
+  /* ---- paper card (paper notes) ---- */
+  .paper-card {
+    border: 1px solid var(--global-divider-color);
+    border-left: 4px solid var(--global-theme-color);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 0 0 1.5rem;
+    background: var(--global-card-bg-color);
+  }
+  .paper-card__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--global-theme-color); margin-bottom: 0.3rem; }
+  .paper-card__title { font-size: 1.08rem; font-weight: 600; line-height: 1.4; color: var(--global-text-color); }
+  .paper-card__meta { margin-top: 0.3rem; font-size: 0.9rem; color: var(--global-text-color-light); }
+  .paper-card__tldr { margin: 0.8rem 0 0; font-size: 0.95rem; }
+  .paper-card__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .paper-card__links a {
+    font-size: 0.8rem;
+    padding: 0.15rem 0.7rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  .paper-card__links a:hover { background: var(--global-theme-color); color: var(--global-bg-color); }
+</style>

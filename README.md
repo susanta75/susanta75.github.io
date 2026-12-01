@@ -8,7 +8,7 @@ The theme's code ships as Ruby gems, so this repository only holds content and s
 
 | I want to…                         | Edit this                                                                                     |
 | ---------------------------------- | --------------------------------------------------------------------------------------------- |
-| Write a paper note                 | Copy `_drafts/paper-note-template.md` into `_posts/` (steps below)                            |
+| Write a blog post                  | Copy a template from `_drafts/` into `_posts/` (steps below)                                  |
 | Add a news item                    | Add a file to `_news/` (copy any existing one and change the date and text)                   |
 | Add or update a publication        | `_bibliography/papers.bib`                                                                    |
 | Change a publication badge colour  | `_data/venues.yml`                                                                            |
@@ -20,15 +20,22 @@ The theme's code ships as Ruby gems, so this repository only holds content and s
 | Update teaching                    | `_pages/teaching.md`                                                                          |
 | Change site title, description     | `_config.yml`                                                                                 |
 
-### Writing a paper note
+### Writing a blog post
 
-1. Copy `_drafts/paper-note-template.md` into `_posts/`.
-2. Rename it `YYYY-MM-DD-short-name.md`, e.g. `2026-12-05-logic-tensor-networks.md`. The date in the file name is the date shown on the note.
-3. Fill in the front matter (`title`, `description`, `tags`, and the `paper:` block), then write the summary under the headings.
-4. Commit and push. The note appears on the **Paper Notes** page and in the "Latest Paper Notes" list on the homepage.
+There are two templates in `_drafts/`:
 
-Notes support math (`$$ ... $$`), code blocks, images (put them in `assets/img/notes/`), tables and a table of contents.
-Tags become clickable filters automatically, so keep them short and consistent (`calibration`, `neurosymbolic`, `verification`, …).
+- `paper-note-template.md`: paper summaries (category **Paper Notes**; adds a paper card and a "Cited as" block)
+- `experience-template.md`: conferences, workshops, volunteering, internships (category **Experiences**)
+
+1. Copy a template into `_posts/`.
+2. Rename it `YYYY-MM-DD-short-name.md`, e.g. `2026-12-22-indoml-2026.md`. The date in the file name is the date shown on the post.
+3. Fill in the front matter (`title`, `description`, `categories`, `tags`; plus the `paper:` block for paper notes), then write under the headings.
+4. Commit and push. The post appears on the **Blog** page (filterable by category) and in "Latest Posts" on the homepage.
+
+Every post gets a collapsible table of contents built from its `##` and `###` headings (`toc: false` hides it).
+Posts support math (`$$ ... $$`), code blocks, images (put them in `assets/img/blog/`) and tables.
+To add another category, add it to `_data/blog_categories.yml`.
+Keep tags short and consistent (`calibration`, `neurosymbolic`, `conference`, …); each tag gets its own page.
 
 ### Adding a publication
 
@@ -63,9 +70,11 @@ bundle exec jekyll serve --drafts   # http://localhost:4000 ; --drafts also show
 
 These files intentionally differ from the stock theme:
 
-- `_layouts/paper-note.liquid`: the paper card at the top of each note (all `_posts/` use it, via `defaults` in `_config.yml`).
-- `_pages/blog.md`: the paper notes index page (shown at `/blog/`, titled "Paper Notes").
-- `_pages/about.md`: renders news and latest paper notes itself, so they appear in that order.
+- `_layouts/blog-post.liquid`: layout of every blog post: meta line, paper card, table of contents, citation block, tags, newer/older links (set for all `_posts/` via `defaults` in `_config.yml`).
+- `_pages/blog.md`: the Blog index with category filters (shown at `/blog/`).
+- `_includes/blog-styles.liquid`: styles shared by the Blog index and posts; `_data/blog_categories.yml`: the categories.
+- `_pages/about.md`: renders news, latest posts and selected publications itself, so they appear in that order.
+- `_includes/social-colors.liquid`: brand colours for the social icons on the homepage.
 - `_includes/news.liquid`: theme override; news dates show month and year only.
 - `_includes/footer.liquid`: theme override; the footer is just "© Copyright YEAR Susanta Khamrui" when `footer_text` is empty.
 - `_sass/_variables.scss`, `_sass/_themes.scss`: theme override; light-mode accent is deep blue instead of magenta.
